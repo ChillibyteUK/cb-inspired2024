@@ -1,0 +1,157 @@
+/* Site-specific styles ported from the Understrap child theme's Sass:
+   colours, buttons, overlays, zoom, Gravity Forms. Block CSS lives in src/blocks/. */
+
+/* Container widths matching the old Bootstrap container-xl steps */
+.container-xl {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+  max-width: 1170px;
+}
+@media (min-width: 1400px) {
+  .container,
+  .container-xl { max-width: 1384px; }
+}
+.container .container-xl,
+.wp-block-column .container-xl { padding-inline: 0; }
+
+/* Colours (Gutenberg palette classes + utility aliases) */
+.has-primary-400-color { color: var(--col-primary-600) !important; }
+.has-secondary-400-color { color: var(--col-secondary-400) !important; }
+.has-primary-400-background-color { background-color: var(--col-primary-400); }
+.bg-grey-200,
+.has-grey-200-background-color,
+.bg-secondary-400,
+.has-secondary-400-background-color,
+.bg-light { background-color: var(--col-grey-200); }
+.bg-blue-400,
+.has-blue-400-background-color { background-color: var(--col-blue-400); }
+.bg-green-600,
+.has-green-600-background-color { background-color: var(--col-green-600); }
+
+.has-bg--light { background-image: url(../img/flower-bg.svg); background-repeat: repeat; background-size: 75%; background-position: center; }
+.has-bg--light-wo { background-image: url(../img/flower-bg--wo.svg); background-repeat: repeat; background-size: 75%; background-position: center; }
+.has-bg--light-sm { background-image: url(../img/flower-bg.svg); background-repeat: repeat; background-size: 25%; background-position: center; }
+
+/* Buttons */
+.btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.3;
+  border: 2px solid transparent !important; /* same border on every variant so heights match and text centres */
+  border-radius: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  text-transform: uppercase !important;
+  font-size: 1rem !important;
+  font-weight: var(--fw-900) !important;
+  min-width: 240px !important;
+  text-align: center !important;
+  transition: background-color var(--transition), color var(--transition);
+}
+.btn-secondary { background-color: var(--col-secondary-400); color: black; &:hover { color: white; background-color: var(--col-primary-400); } }
+.btn-primary { background-color: var(--col-green-600); color: white; &:hover { background-color: var(--col-grey-200); color: black; } }
+.btn-white { background-color: white; color: black; &:hover { background-color: var(--col-grey-200); color: black; } }
+/* Outline buttons: a light 1px line drawn inside the same 2px (transparent) border every .btn has,
+   so heights and text alignment match the filled buttons. */
+.btn-outline {
+  background-color: transparent; color: var(--col-green-600);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--col-green-600) 45%, transparent);
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+  &:hover, &:focus-visible { background-color: var(--col-green-600); color: white; box-shadow: none; }
+}
+.btn-outline-white {
+  background-color: transparent; color: white;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.85);
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+  &:hover, &:focus-visible { background-color: white; color: var(--col-green-600); box-shadow: none; }
+}
+.bg-green-600 .btn-primary,
+.bg-blue-400 .btn-primary { background-color: color-mix(in srgb, var(--col-green-600), white 20%); &:hover { background-color: var(--col-grey-200); color: black; } }
+
+/* Anchors, overlays, zoom */
+a.anchor { display: block; position: relative; top: calc(var(--nav-height, 0px) * -1); visibility: hidden; }
+.overlay { position: absolute; inset: 0; background-color: rgb(78 87 60 / .5); z-index: -1; backdrop-filter: blur(2px); }
+.overlay--light { position: absolute; inset: 0; background-color: rgb(78 87 60 / .3); z-index: -1; transition: opacity var(--transition); backdrop-filter: blur(2px); }
+.zoom {
+  position: relative;
+  &::after {
+    transition: opacity var(--transition);
+    position: absolute; top: 10px; right: 10px; content: ""; width: 20px; height: 20px;
+    background-color: rgba(90, 90, 90, .8);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 12 12'%3E%3Cpath fill='%23fff' d='M2 0a2 2 0 0 0-2 2v2h1.5V2a.5.5 0 0 1 .5-.5h2V0H2Zm2 10.5H2a.5.5 0 0 1-.5-.5V8H0v2a2 2 0 0 0 2 2h2v-1.5ZM8 12v-1.5h2a.5.5 0 0 0 .5-.5V8H12v2a2 2 0 0 1-2 2H8Zm2-12a2 2 0 0 1 2 2v2h-1.5V2a.5.5 0 0 0-.5-.5H8V0h2Z'%3E%3C/path%3E%3C/svg%3E");
+    background-size: 12px; background-position: center; background-repeat: no-repeat; opacity: 0;
+  }
+  &:hover::after { opacity: 1; }
+}
+
+/* Gravity Forms */
+fieldset.cols-md-3 .gfield_checkbox { @media (min-width: 992px) { columns: 3; } }
+fieldset.cols-md-2 .gfield_checkbox { @media (min-width: 992px) { columns: 2; } }
+.gform_fields { row-gap: 1rem !important; }
+.gform_wrapper input[type=text],
+.gform_wrapper input[type=email],
+.gform_wrapper input[type=tel],
+.gform_wrapper input[type=number],
+.gform_wrapper textarea,
+.gform_wrapper select { font-weight: 300; font-size: 1rem; }
+.gfield textarea { height: 100px; }
+.gfield textarea.large { height: 6.5rem; }
+.validation_error, .gfield_error .validation_message { color: #b32d2e; }
+.validation_error, .gform_confirmation_message { font-size: 18px; }
+.gfield_error .validation_message { margin-top: 5px; }
+.gfield_error select, .gfield_error textarea, .gfield_error input { border-color: crimson; }
+body .gform_wrapper .gform_footer button[type='submit'],
+body .gform_wrapper .gform_footer .gform_button,
+.gfield_choice_all_toggle {
+  display: inline-block; border: none; border-radius: 0.5rem; padding: 0.5rem 1.5rem; text-transform: uppercase;
+  font-size: var(--fs-300); font-weight: var(--fw-900); min-width: 240px; text-align: center; cursor: pointer;
+  background-color: var(--col-green-600); color: white; transition: background-color var(--transition), color var(--transition);
+  &:hover { background-color: var(--col-grey-200); color: black; }
+}
+
+/* Font-size / colour classes used by block markup that theme.json does not generate */
+.has-500-font-size { font-size: var(--fs-500); }
+.has-700-font-size { font-size: var(--fs-700); }
+.has-white-color { color: #fff; }
+.has-blue-400-background-color { background-color: var(--col-blue-400); }
+.gf-note { color: var(--body-color); font-size: 1rem; }
+.gform_wrapper textarea { min-height: 6.5rem; }
+
+/* Form help and required markers: never below 14px, help text at body-minimum 16px. */
+.gform_wrapper .gfield_description { font-size: 1rem; }
+.gform_wrapper .gfield_required { font-size: 0.875rem; }
+.gform_wrapper .gform-field-label, .gform_wrapper .gform_button, .gform_wrapper :is(input, textarea, select) { font-size: 1rem; }
+.gform_wrapper.gravity-theme .gfield_description,
+.gform_wrapper.gravity-theme .gform_footer .gform_button,
+.gform_wrapper.gravity-theme .gform_footer input[type="submit"] { font-size: 1rem; }
+.gform_wrapper.gravity-theme .gfield_required { font-size: 0.875rem; }
+body .gform_wrapper.gravity-theme .gfield .gfield_description { font-size: 1rem; }
+body .gform_wrapper.gravity-theme .gfield .gfield_required { font-size: 0.875rem; }
+body .gform_wrapper.gravity-theme .gfield textarea.large { height: 6.5rem; min-height: 6.5rem; }
+
+/* Business Reviews Bundle widget: bring its blue (business name, buttons) into the site palette. */
+body .rpi {
+  --head-name-color: var(--body-color);
+  --name-color: var(--body-color);
+  --slider-act-dot-color: var(--col-primary-600);
+}
+body .rpi .rpi-review_us,
+body .rpi .rpi-review_us a {
+  background-color: var(--col-primary-600);
+  border-color: var(--col-primary-600);
+  color: #fff;
+}
+body .rpi .rpi-review_us:hover { background-color: var(--col-green-600); border-color: var(--col-green-600); }
+
+/* Touch targets: small controls keep their look but get a 44px hit area (WCAG 2.5.8 / platform guidance). */
+.navbar-toggler { min-width: 44px; min-height: 44px; justify-content: center; }
+:is(.swiper-button-prev, .swiper-button-next, .hero__pause, .cb-award-marquee__pause) { position: relative; }
+:is(.swiper-button-prev, .swiper-button-next, .hero__pause, .cb-award-marquee__pause)::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem;
+  min-width: 44px;
+  min-height: 44px;
+}
+.cb-award-marquee__pause { position: absolute; }

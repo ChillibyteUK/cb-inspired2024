@@ -1,0 +1,83 @@
+.latest_news {
+  .news__grid {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 992px) {
+    .news__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+.latest_news__card {
+  background-color: #fff;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  color: var(--body-color);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: background-color 0.35s ease;
+  /* text stays put on hover; only the tint and the image change */
+  &:hover,
+  &:focus-visible {
+    background-color: hsl(var(--col-grey-200-hsl) / 0.55);
+    color: var(--body-color);
+  }
+}
+.latest_news__image {
+  overflow: hidden;
+  img {
+    aspect-ratio: 16 / 9;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+    width: 100%;
+  }
+}
+.latest_news__card:hover .latest_news__image img,
+.latest_news__card:focus-visible .latest_news__image img {
+  transform: scale(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .latest_news__card,
+  .latest_news__image img {
+    transition: none;
+  }
+  .latest_news__card:hover .latest_news__image img,
+  .latest_news__card:focus-visible .latest_news__image img {
+    transform: none;
+  }
+}
+.latest_news__inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem 1.5rem 1.5rem;
+  h3 {
+    color: var(--body-color);
+    font-size: var(--fs-500);
+    margin-bottom: 0.25rem;
+    /* always two lines tall, so every card's date and excerpt line up */
+    min-height: 2lh;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+}
+.latest_news__date {
+  font-size: 0.875rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.7;
+}
+/* Even cards whatever the excerpt length. */
+/* Four lines, always: longer text fades out on the last line rather than ending in an ellipsis. */
+.latest_news__excerpt {
+  font-size: 1rem;
+  height: 4lh;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.75lh), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 1.75lh), transparent);
+}

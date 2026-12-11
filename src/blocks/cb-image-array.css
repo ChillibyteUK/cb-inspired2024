@@ -1,0 +1,21 @@
+.image_array {
+	.image_array__grid {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: clamp(1.5rem, 3vw, 2.25rem) clamp(2rem, 4.5vw, 3.5rem);
+		margin-block: 2rem;
+	}
+
+	/* Same height for every logo; very wide ones are capped in width and shrink to fit. The box always
+	   matches the artwork (--ar from render.php), so the gaps stay even. */
+	.image_array__grid img {
+		--h: clamp(2.25rem, 4vw, 3rem);
+		display: block;
+		height: auto;
+		width: min(10rem, 42vw, calc(var(--h) * var(--ar, 1)));
+		aspect-ratio: var(--ar, 1);
+		object-fit: contain;
+	}
+}

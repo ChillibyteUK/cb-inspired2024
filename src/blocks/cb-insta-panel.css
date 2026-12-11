@@ -1,0 +1,16 @@
+.insta_panel {
+}
+.insta_panel__image {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Three across, two rows. A plain grid rather than a nested .row: a nested .row
+   subgrids the parent column's 6 tracks, so col-md-4 would span 4 of 6. */
+.insta_panel__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  & .insta_panel__image { width: 100%; display: block; }
+}

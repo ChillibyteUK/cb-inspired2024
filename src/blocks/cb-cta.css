@@ -1,0 +1,51 @@
+/* Optional background image (with optional parallax) */
+.cta--image {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	padding-block: clamp(4rem, 10vw, 8rem) !important;
+	color: #fff;
+
+	h2, h3, p {
+		color: #fff;
+	}
+}
+/* Everything in the copy (labels, contact shortcodes, plain links) reads white on the photo. */
+.cta--image .container-xl :where(p, li, span, strong, em, div, ul),
+.cta--image .container-xl a:not(.btn) {
+	color: #fff;
+}
+.cta--image .container-xl a:not(.btn) {
+	font-weight: 600;
+	text-decoration: none;
+	transition: opacity 0.2s;
+	&:hover,
+	&:focus-visible {
+		opacity: 0.8;
+	}
+}
+.cta__bg {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-position: center;
+	background-size: cover;
+	background-repeat: no-repeat;
+
+	/* scrim so white text always reads */
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: rgb(20 28 20 / 0.5);
+	}
+}
+/* Parallax: the image layer is taller than the section and drifts slowly against the scroll
+   (blocks/cb-cta/front.js sets --cta-shift). Only when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+	.cta__bg--parallax {
+		inset: -22% 0;
+		transform: translate3d(0, var(--cta-shift, 0px), 0);
+		will-change: transform;
+	}
+}

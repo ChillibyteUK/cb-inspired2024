@@ -1,0 +1,83 @@
+.areas {
+	/* Parent: 6 equal columns */
+	.areas__areas {
+		display: grid;
+		gap: 2.5rem 2rem; /* row-gap / column-gap between the county blocks */
+		grid-template-columns: repeat(6, 1fr);
+	}
+
+	/* Each county group spans 3 of the 6 columns */
+	.areas__group {
+		grid-column: span 3;
+	}
+
+	/* County heading */
+	.areas__group > h3 {
+		font-size: var(--fs-700);
+		margin: 0 0 1rem;
+		padding-bottom: 0.75rem;
+		border-bottom: 1px solid rgb(0 0 0 / 0.12);
+	}
+
+	/* The county list itself becomes 3 columns */
+	.areas__list {
+		column-count: 3; /* 3 sub-columns per county */
+		column-gap: 1.25rem; /* gap between those sub-columns */
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.areas__item {
+		break-inside: avoid;
+		margin: 0 0 0.4rem;
+	}
+
+	/* Places without a page of their own read quieter than the ones you can click. */
+	.areas__text {
+		opacity: 0.6;
+	}
+
+	.areas__link,
+	.areas__link--h3,
+	.areas__text {
+		display: inline-block;
+		font-size: var(--fs-400);
+	}
+
+	.areas__link--h3,
+	.areas__link {
+		font-weight: var(--fw-900);
+		text-decoration: none;
+		transition: color var(--transition);
+	}
+
+	.areas__link--h3:hover,
+	.areas__link:hover {
+		color: var(--col-green-600);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+
+	.areas__link--h3 {
+		font-size: var(--fs-700);
+	}
+
+	/* Responsive: stack counties, reduce sub-columns */
+	@media (max-width: 1024px) {
+		.areas__group {
+			grid-column: span 6;
+		} /* Surrey and West Sussex on separate rows */
+
+		.areas__list {
+			column-count: 3;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.areas__list {
+			column-count: 2;
+		}
+	}
+}

@@ -1,0 +1,6 @@
+.cb-map__frame iframe {
+  display: block;
+  width: 100%;
+  height: var(--cb-map-height, 450px);
+  border: 0;
+}

@@ -1,44 +1,27 @@
-'use strict'
+'use strict';
 
-const path = require('path')
-const { babel } = require('@rollup/plugin-babel')
-const { nodeResolve } = require('@rollup/plugin-node-resolve')
-const commonjs = require('@rollup/plugin-commonjs')
-const multi = require('@rollup/plugin-multi-entry')
-const replace = require('@rollup/plugin-replace')
-const banner = require('./banner.js')
-
-let fileDest = 'child-theme.js'
-const external = ['jquery']
-const plugins = [
-  babel({
-    // Only transpile our source code
-    exclude: 'node_modules/**',
-    // Include the helpers in the bundle, at most one copy of each
-    babelHelpers: 'bundled'
-  }),
-  replace({
-      'process.env.NODE_ENV': '"production"',
-      preventAssignment: true
-  }),
-  nodeResolve(),
-  commonjs(),
-  multi()
-]
-const globals = {
-  jquery: 'jQuery', // Ensure we use jQuery which is always available even in noConflict mode
-}
-
+const path = require('path');
+const { babel } = require('@rollup/plugin-babel');
+const banner = require('./banner.js');
 
 module.exports = {
-  input: [path.resolve(__dirname, '../js/bootstrap.js'), path.resolve(__dirname, '../js/skip-link-focus-fix.js'), path.resolve(__dirname, '../js/custom-javascript.js')],
-  output: {
-    banner,
-    file: path.resolve(__dirname, `../../js/${fileDest}`),
-    format: 'umd',
-    globals,
-    name: 'understrap'
-  },
-  external,
-  plugins
-}
+	input: path.resolve(__dirname, '../js/theme.js'),
+	output: [
+		{
+			file: path.resolve(__dirname, '../../js/theme.js'),
+			format: 'iife',
+			banner: banner(),
+		},
+		{
+			file: path.resolve(__dirname, '../../js/theme.min.js'),
+			format: 'iife',
+			banner: banner(),
+		},
+	],
+	plugins: [
+		babel({
+			babelHelpers: 'bundled',
+			configFile: path.resolve(__dirname, 'babel.config.js'),
+		}),
+	],
+};

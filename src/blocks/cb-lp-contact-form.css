@@ -1,0 +1,43 @@
+.cb-lp-contact-form {
+  padding-top: 4rem;
+  .container {
+    padding-bottom: 4rem;
+  }
+  .fa-ul {
+    list-style: none;
+    margin-left: 2.5em;
+    padding-left: 0;
+    .fa-li {
+      font-size: 1.6rem;
+      left: -2.5em;
+      line-height: 1.3;
+      position: absolute;
+      text-align: center;
+      width: 2em;
+      svg {
+        display: inline-block;
+        height: 1em;
+        vertical-align: -0.125em;
+        width: 1em;
+      }
+    }
+    li {
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+  }
+}
+.cb-lp-contact-form__title {
+  font-size: var(--fs-900);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  text-wrap: balance;
+}
+.cb-lp-contact-form__intro {
+  font-size: var(--fs-400);
+  line-height: 1.7;
+  max-width: 40rem;
+  p:last-child {
+    margin-bottom: 0;
+  }
+}

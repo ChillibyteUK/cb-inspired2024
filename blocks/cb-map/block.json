@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-inspired2024/cb-map",
+	"title": "CB Map",
+	"category": "cb-inspired2024",
+	"icon": "location-alt",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"embed": {
+			"type": "string",
+			"default": ""
+		},
+		"height": {
+			"type": "number",
+			"default": 450
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-inspired2024/cb-text-image",
+	"title": "CB Text / Image",
+	"category": "cb-inspired2024",
+	"icon": "cover-image",
+	"attributes": {
+		"split": { "type": "string", "default": "" },
+		"order": { "type": "string", "default": "" },
+		"title": { "type": "string", "default": "" },
+		"content": { "type": "string", "default": "" },
+		"imageId": { "type": "number", "default": 0 },
+		"imageUrl": { "type": "string", "default": "" },
+		"imageAlt": { "type": "string", "default": "" },
+		"linkText": { "type": "string", "default": "" },
+		"linkUrl": { "type": "string", "default": "" },
+		"linkTarget": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true,
+		"color": { "text": true, "background": true, "gradients": false }
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

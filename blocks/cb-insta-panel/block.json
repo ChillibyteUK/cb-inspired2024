@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-inspired2024/cb-insta-panel",
+	"title": "CB Instagram Panel",
+	"category": "cb-inspired2024",
+	"icon": "cover-image",
+	"attributes": {
+		"intro": { "type": "string", "default": "" },
+		"imagesIds": { "type": "array", "items": { "type": "number" }, "default": [] }
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

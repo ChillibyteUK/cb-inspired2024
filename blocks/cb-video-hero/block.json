@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-inspired2024/cb-video-hero",
+	"title": "CB Video Hero",
+	"category": "cb-inspired2024",
+	"icon": "cover-image",
+	"attributes": {
+		"video": { "type": "string", "default": "" },
+		"videoWebm": { "type": "string", "default": "" },
+		"posterId": { "type": "number", "default": 0 },
+		"posterUrl": { "type": "string", "default": "" },
+		"title": { "type": "string", "default": "" },
+		"content": { "type": "string", "default": "" },
+		"logosIds": { "type": "array", "items": { "type": "number" }, "default": [] }
+	},
+	"supports": { "anchor": true, "className": true, "align": true },
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

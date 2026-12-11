@@ -1,0 +1,136 @@
+.video_hero {
+	position: relative;
+	overflow: hidden;
+	/* Fill the screen below the fixed header, but grow with the content on short/small screens
+	   (no fixed height, no clipping). svh so mobile browser bars don't push the bottom off-screen. */
+	min-height: calc(100vh - var(--nav-height));
+	min-height: calc(100svh - var(--nav-height));
+	display: grid;
+	align-items: center;
+
+	/* Bootstrap-name utilities used by the markup that the theme grid doesn't provide. */
+	& .top-50 { top: 50%; }
+	& .start-50 { left: 50%; }
+	& .translate-middle { transform: translate(-50%, -50%); }
+	& .text-white { color: #fff; }
+
+	& .video_hero__inner {
+		position: relative;
+		width: 100%;
+		display: grid;
+		place-items: center;
+		/* bottom padding keeps content clear of the pause button */
+		padding-block: clamp(2rem, 6vh, 4rem) 5rem;
+	}
+
+	& .video_hero__content {
+		background-color: rgb(65 74 63 / 0.62);
+		backdrop-filter: blur(6px);
+		color: #fff !important;
+		padding: clamp(1.25rem, 5vw, var(--space-5));
+		/* 24px or more counts as large text (WCAG 1.4.3: 3:1 instead of 4.5:1) */
+		font-size: clamp(1.5rem, 1.4rem + 0.35vw, 1.75rem);
+
+		.has-500-font-size { font-size: inherit !important; } /* WordPress's preset class is !important */
+		.btn { font-size: 1.2rem !important; }
+	}
+
+	& .video_hero__logo {
+		width: 250px;
+		height: 110px;
+	}
+
+	& .video_hero__image {
+		max-width: 130px;
+		max-height: 150px;
+		width: auto;
+		height: auto;
+	}
+}
+
+.video_hero .video_hero__images {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.video_hero .video_hero__title {
+  font-size: var(--fs-900);
+  line-height: 1.05;
+  margin: 0 0 1rem;
+}
+.video_hero .video_hero__image {
+  filter: drop-shadow(0 1px 8px rgb(0 0 0 / 0.4));
+}
+.video_hero .video_hero__badges {
+  padding: 1rem clamp(1.25rem, 5vw, var(--space-5));
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+/* Pause / play control (WCAG 2.2.2): bottom right, inside the page container's width */
+.video_hero__controls {
+	position: absolute;
+	inset-inline: 0;
+	bottom: clamp(1rem, 3vw, 2rem);
+	z-index: 3;
+	display: flex;
+	justify-content: flex-end;
+	pointer-events: none;
+}
+.video_hero__pause {
+	pointer-events: auto;
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	color: #fff;
+	background: rgb(20 28 20 / 0.55);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	border: 2px solid rgb(255 255 255 / 0.8);
+	border-radius: 50%;
+	cursor: pointer;
+	transition: background-color 0.2s;
+
+	&:hover {
+		background: rgb(20 28 20 / 0.8);
+	}
+
+	&:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 3px;
+	}
+
+	.video_hero__icon-play {
+		display: none;
+	}
+
+	.is-paused & .video_hero__icon-pause {
+		display: none;
+	}
+
+	.is-paused & .video_hero__icon-play {
+		display: block;
+	}
+}
+
+/* Small screens: keep the stack compact so the hero isn't several screens tall */
+@media (max-width: 575.98px) {
+	.video_hero .video_hero__image {
+		max-width: 64px;
+		max-height: 80px;
+	}
+	.video_hero .video_hero__badges {
+		gap: 0.75rem 1rem;
+		justify-content: space-between;
+	}
+	.video_hero .video_hero__title {
+		font-size: var(--fs-800);
+	}
+}

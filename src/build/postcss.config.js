@@ -1,35 +1,21 @@
-'use strict'
+'use strict';
 
-module.exports = ctx => {
-  return {
-    map: ctx.file.dirname.includes('examples') ?
-      false :
-      {
-        inline: false,
-        annotation: true,
-        sourcesContent: true
-      },
-    plugins: {
-      autoprefixer: {
-        cascade: false
-      },
-	  "postcss-understrap-palette-generator" : {
-		colors: [
-			"--bs-blue",
-			"--bs-indigo",
-			"--bs-purple",
-			"--bs-pink",
-			"--bs-red",
-			"--bs-orange",
-			"--bs-yellow",
-			"--bs-green",
-			"--bs-teal",
-			"--bs-cyan",
-			"--bs-white",
-			"--bs-gray",
-			"--bs-gray-dark"
-		]
-	  }
-    }
-  }
-}
+/*
+ * postcss-nesting is mostly belt-and-braces here — the "modern evergreen
+ * only" browserslist target already has native CSS nesting support, so this
+ * plugin has little to flatten. Kept in case a nesting edge case differs
+ * across engines; drop it if you'd rather ship zero CSS build step at all.
+ */
+
+module.exports = {
+	map: {
+		inline: false,
+		annotation: true,
+		sourcesContent: true,
+	},
+	plugins: {
+		'postcss-import': {},
+		'postcss-nesting': {},
+		autoprefixer: {},
+	},
+};

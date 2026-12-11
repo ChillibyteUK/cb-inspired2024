@@ -1,0 +1,287 @@
+/* Blog index, single post and portfolio single — ported from _blog.scss / _latest_news.scss / _portfolio.scss */
+.news .news__grid {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 992px) {
+  .news .news__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* Single blog post: hero header (shares the portfolio hero look), full-width block body, related cards */
+.post__hero-inner {
+  display: grid;
+  gap: 0.5rem;
+}
+.post__breadcrumbs {
+  font-size: var(--fs-200);
+  order: -1;
+  p { margin: 0; color: rgb(255 255 255 / 0.85); }
+  a { color: #fff; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.4); text-underline-offset: 0.2em; }
+  a:hover { text-decoration-color: currentColor; }
+  .breadcrumb_last { opacity: 0.85; }
+}
+.post__meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: var(--fs-300);
+  opacity: 0.9;
+}
+.pf .post__breadcrumbs { margin-bottom: 0.75rem; }
+.pf .post__breadcrumbs p, .pf .post__breadcrumbs a { color: var(--body-color); }
+.post__head {
+  padding-block: clamp(2rem, 5vw, 4rem) 1rem;
+  .post__breadcrumbs p, .post__breadcrumbs a { color: var(--body-color); }
+  .post__title { margin-bottom: 0.5rem; }
+}
+/* Plain text blocks (paragraphs, lists, headings typed straight into the post) keep a comfortable
+   reading measure; the theme's own blocks (split, text + image, CTA…) manage their own widths. */
+.post__body > .container > :is(p, ul, ol, h2, h3, h4, blockquote, figure.wp-block-quote) {
+  max-width: 46rem;
+}
+.post__body .full_width :is(p, ul, ol, h2, h3, h4) {
+  max-width: 46rem;
+}
+/* Lists in post copy: the list itself has no inset; each item carries its own number or bullet
+   hanging in the margin of the item, with room between items. */
+.post__body :is(ol, ul) {
+  list-style: none;
+  padding-inline-start: 0;
+  margin-block: 1.5rem;
+  li {
+    position: relative;
+    padding-inline-start: 2rem;
+    margin-block-end: 1.25rem;
+    &:last-child { margin-block-end: 0; }
+    &::before {
+      position: absolute;
+      inset-inline-start: 0;
+      font-weight: var(--fw-600, 600);
+      color: var(--col-primary-600);
+    }
+  }
+}
+.post__body ol {
+  counter-reset: post-ol;
+  li { counter-increment: post-ol; }
+  li::before { content: counter(post-ol) "."; }
+}
+/* Pasted-in markup sometimes wraps a whole list in an item of its own (<li style="list-style-type:none">):
+   that wrapper gets no marker and no inset. */
+.post__body li[style*="list-style-type: none"],
+.post__body li[style*="list-style-type:none"] {
+  padding-inline-start: 0;
+  margin-block-end: 0;
+  &::before { content: none !important; }
+}
+.post__body li[style*="list-style-type: none"] > :is(ol, ul),
+.post__body li[style*="list-style-type:none"] > :is(ol, ul) {
+  margin-block: 0;
+}
+.post__body ul li::before {
+  content: "";
+  top: 0.7em;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-inline-start: 0.35rem;
+  border-radius: 50%;
+  background-color: var(--col-primary-600);
+}
+.post__related {
+  background-color: var(--col-grey-200);
+}
+.post__body > :first-child:not(.container-xl):not(.container) {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+/* Plain text that runs into a themed block (split, CTA…) or the end of the post: room before it. */
+.post__body > .container:has(+ :not(.container)),
+.post__body > .container:last-child {
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+/* Plain text as the first block: room between the hero and the copy. */
+.post__body > .container:first-child {
+  padding-top: clamp(2rem, 5vw, 4rem);
+}
+/* portfolio single (ported from _portfolio.scss) */
+.pf {
+  padding-block: clamp(2.5rem, 6vw, 5rem) 2rem;
+}
+.pf__title {
+  margin-bottom: 1.5rem;
+}
+/* Hero: the project's first (landscape) photograph, title over a soft scrim */
+.pf__hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(22rem, 62vh, 40rem);
+  color: #fff;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 60% 70% at 15% 85%, rgb(20 28 20 / 0.6), transparent 100%),
+      linear-gradient(to top, rgb(20 28 20 / 0.35), transparent 55%);
+  }
+}
+.pf__hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pf__hero-inner {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+.pf__title--hero {
+  color: #fff;
+  font-weight: var(--fw-400);
+  margin: 0;
+  text-shadow: 0 0 24px rgb(0 0 0 / 0.35), 0 1px 3px rgb(0 0 0 / 0.25);
+}
+.pf--has-hero {
+  padding-block-start: clamp(2rem, 5vw, 4rem);
+}
+.pf__layout {
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+.pf__body {
+  max-width: 52rem;
+}
+/* Credits: a quiet panel beside the text on wide screens, under it on small ones */
+.pf__meta {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(0 0 0 / 0.12);
+  font-size: 1rem;
+  dl { margin: 0; display: grid; gap: 1.25rem; }
+  .pf__logos { list-style: none; margin: 0 0 1.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .pf__logos li { margin: 0; }
+  .pf__logo { display: block; width: auto; height: auto; max-width: 9rem; max-height: 6rem; }
+  dt { font-size: 0.875rem; opacity: 0.7; margin-bottom: 0.15rem; }
+  dd { margin: 0; }
+  a { font-weight: 600; color: var(--body-color); text-decoration: underline; text-decoration-color: rgb(0 0 0 / 0.3); text-underline-offset: 0.2em; }
+  a:hover { text-decoration-color: currentColor; }
+}
+@media (min-width: 992px) {
+  body.admin-bar .pf__layout--aside .pf__meta { top: calc(var(--nav-height) + 3.5rem + 32px); }
+  .pf__layout--aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+    .pf__body { max-width: none; }
+  }
+  .pf__layout--aside .pf__meta {
+    position: sticky;
+    top: calc(var(--nav-height) + 3.5rem);
+    margin-top: 0;
+    padding: 0 0 0 1.5rem;
+    border-top: 0;
+    border-left: 1px solid rgb(0 0 0 / 0.12);
+  }
+}
+
+/* Gallery: every photograph, no pagination. A dense grid of mixed tiles — landscape 1×1, portrait 1×2,
+   an occasional 2×2 feature — with row height tied to the column width so crops stay gentle (3:2). */
+.pf__grid {
+  --cols: 2;
+  --gap: 0.5rem;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: var(--gap);
+  grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) * 0.667);
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+@media (min-width: 576px) {
+  .pf__grid { --cols: 3; --gap: 0.75rem; }
+}
+@media (min-width: 992px) {
+  .pf__grid { --cols: 4; --gap: 1rem; }
+}
+.pf__tile {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--col-grey-200);
+}
+.pf__tile--tall { grid-row: span 2; }
+.pf__tile--feature { grid-column: span 2; grid-row: span 2; }
+.pf__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.pf__tile:hover .pf__image,
+.pf__tile:focus-visible .pf__image {
+  transform: scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf__image { transition: none; }
+  .pf__tile:hover .pf__image,
+  .pf__tile:focus-visible .pf__image { transform: none; }
+}
+.lightbox figcaption {
+  font-size: var(--fs-200);
+}
+.pf_nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-block: 2rem;
+  .previous-link {
+    display: flex;
+    justify-content: flex-start;
+    position: relative;
+  }
+  .next-link {
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+  }
+  .previous-link a,
+    .next-link a {
+    position: relative;
+    color: var(--col-primary-600);
+    display: flex;
+    align-items: center;
+    height: 1rem;
+    &::before,
+        &::after {
+      content: "";
+      width: 1rem;
+      height: 1rem;
+      font-size: 1rem;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+  }
+  .previous-link a::before {
+    margin-inline-end: 0.5rem;
+    background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='UTF-8'%3F%3E%3Csvg id='Layer_1' data-name='Layer 1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 195.61 164.22'%3E%3Cdefs%3E%3Cstyle%3E .cls-1 %7B fill: %235f8575;
+    stroke-width: 0px;
+    %7D %3C/style%3E%3C/defs%3E%3Cpath class='cls-1' d='m7.44,89.58l-7.44-7.44,7.44-7.44L74.69,7.44l7.44-7.44,14.84,14.84-7.44,7.44-49.3,49.34h155.38v21.01H40.23l49.34,49.3,7.44,7.44-14.84,14.84-7.44-7.44L7.44,89.58Z'/%3E%3C/svg%3E");
+  }
+  .next-link a::after {
+    margin-inline-start: 0.5rem;
+    background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='UTF-8'%3F%3E%3Csvg id='Layer_1' data-name='Layer 1' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 195.61 164.22'%3E%3Cdefs%3E%3Cstyle%3E .cls-1 %7B fill: %235f8575;
+    stroke-width: 0px;
+    %7D %3C/style%3E%3C/defs%3E%3Cpath class='cls-1' d='m120.88,156.78l-7.44,7.44-14.84-14.84,7.44-7.44,49.3-49.3H0v-21.01h155.38l-49.3-49.34-7.44-7.44L113.48,0l7.44,7.44,67.25,67.25,7.44,7.44-7.44,7.44-67.29,67.2Z'/%3E%3C/svg%3E");
+  }
+}
+.pf blockquote {
+  padding: 1.25rem 1.5rem;
+  margin-block: 1.5rem;
+}

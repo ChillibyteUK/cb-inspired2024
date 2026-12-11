@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-inspired2024/cb-lp-hero",
+	"title": "CB LP Hero",
+	"category": "cb-inspired2024",
+	"icon": "cover-image",
+	"attributes": {
+		"backgroundImageId": { "type": "number", "default": 0 },
+		"backgroundImageUrl": { "type": "string", "default": "" },
+		"backgroundImageAlt": { "type": "string", "default": "" },
+		"strap": { "type": "string", "default": "" },
+		"title": { "type": "string", "default": "" },
+		"intro": { "type": "string", "default": "" },
+		"formTitle": { "type": "string", "default": "" },
+		"formIntro": { "type": "string", "default": "" },
+		"gravityFormId": { "type": "string", "default": "" }
+	},
+	"supports": { "anchor": true, "className": true, "align": true },
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

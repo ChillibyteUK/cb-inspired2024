@@ -1,0 +1,184 @@
+.footer {
+  position: relative;
+  background-color: var(--col-green-600);
+  font-weight: var(--fw-400);
+  font-size: 1rem;
+  color: #fff !important;
+  isolation: isolate;
+  & a {
+    font-weight: var(--fw-400);
+    color: #fff !important;
+    &:hover {
+      color: var(--col-grey-200) !important;
+    }
+  }
+  & .logo {
+    width: min(80vw, 200px);
+    height: 100%;
+    margin-inline: auto;
+    @media (min-width: 576px) {
+      margin-left: 0;
+    }
+  }
+  & .menu {
+    list-style: none;
+    @media (min-width: 992px) {
+      padding-inline-start: 0;
+    }
+  }
+  & ul {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+  & ul li {
+    margin-bottom: 0.25rem;
+  }
+  & .colophon {
+    background-color: transparent;
+    & .container-xl {
+      border-top: 1px solid white;
+      padding-block: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.875rem;
+    }
+  }
+  & .cb {
+    content: url(../img/cb.png);
+    transition: all .2s ease-in;
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+.footer__title {
+  font-size: var(--fs-400);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+.footer__address {
+  font-style: normal;
+  margin-bottom: 1rem;
+}
+.footer__socials {
+  display: flex;
+  gap: 1rem;
+  & a {
+    border: 1px solid white;
+    border-radius: 100vw;
+    padding: 0.5rem;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-content: center;
+    font-size: 1rem;
+  }
+}
+.footer .colophon__links ul {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* The visual divider between links lives in CSS, not in the text (WCAG 1.3.1). */
+.footer .colophon__links li + li:not(:last-child)::before {
+  content: "|";
+  margin-inline: 0.5rem;
+  opacity: 0.6;
+}
+.footer .colophon__links li:last-child {
+  margin-inline-start: 0.75rem;
+}
+/* AOS replacement (see src/js/aos-lite.js) */
+.aos-ready [data-aos] {
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+}
+.aos-ready [data-aos="fade-up"] {
+  transform: translateY(24px);
+}
+.aos-ready [data-aos="fade-down"] {
+  transform: translateY(-24px);
+}
+.aos-ready [data-aos="fade-left"] {
+  transform: translateX(24px);
+}
+.aos-ready [data-aos="fade-right"] {
+  transform: translateX(-24px);
+}
+.aos-ready [data-aos="zoom-in"] {
+  transform: scale(0.9);
+}
+.aos-ready [data-aos].aos-animate {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aos-ready [data-aos] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* Lightbox (src/js/lightbox.js) */
+.lightbox {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: 100vw;
+  max-height: 100vh;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  &::backdrop {
+    background: rgb(0 0 0 / 0.85);
+  }
+  & figure {
+    margin: 0;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 4rem;
+  }
+  & img {
+    max-width: 100%;
+    max-height: calc(100vh - 9rem);
+    max-height: calc(100dvh - 9rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  & figcaption {
+    padding-top: 0.5rem;
+    text-align: center;
+  }
+  & button {
+    position: absolute;
+    background: none;
+    border: 0;
+    color: #fff;
+    font-size: 2.5rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0.5rem 1rem;
+  }
+  & .lightbox__close {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+  & .lightbox__prev {
+    left: 0;
+    top: 50%;
+  }
+  & .lightbox__next {
+    right: 0;
+    top: 50%;
+  }
+}

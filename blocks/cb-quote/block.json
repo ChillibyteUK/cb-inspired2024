@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cb-inspired2024/cb-quote",
+	"title": "CB Quote",
+	"category": "cb-inspired2024",
+	"icon": "cover-image",
+	"attributes": {
+		"quote": {
+			"type": "string",
+			"default": ""
+		},
+		"attr": {
+			"type": "string",
+			"default": ""
+		},
+		"layout": {
+			"type": "string",
+			"default": "banner"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"className": true,
+		"align": true,
+		"color": {
+			"text": true,
+			"background": true,
+			"gradients": false
+		}
+	},
+	"editorScript": "file:./build/index.js",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,61 @@
+.quote {
+	text-align: center;
+
+	.quote__quote {
+		quotes: "\201C" "\201D";
+		font-size: var(--fs-600);
+		> :first-child::before { content: open-quote; }
+		> :last-child::after { content: close-quote; }
+		p, ul { margin: 0 0 0.75em; }
+		> :last-child { margin-bottom: 0; }
+		max-width: 60ch;
+		margin-inline: auto;
+		margin-block-end: 1rem;
+		position: relative;
+	}
+
+	.quote__attr {
+		font-size: var(--fs-300);
+		font-style: italic;
+	}
+}
+
+/* Inline pull quote — lives in a text column rather than spanning the page.
+   No background: a quiet accent rule on the left. With a theme background colour: a properly
+   padded panel (never a cramped box). Text colour follows the block's colour setting. */
+.quote--inline {
+	text-align: start;
+	margin: clamp(2rem, 4vw, 3rem) 0;
+	padding-inline-start: clamp(1.25rem, 3vw, 2rem);
+	border-inline-start: 3px solid var(--col-primary-400);
+
+	&.has-background {
+		padding: clamp(1.75rem, 4vw, 3rem);
+		border-inline-start: 0;
+	}
+
+	.quote__quote {
+		margin: 0 0 1rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		font-size: var(--fs-500);
+		line-height: 1.55;
+		max-width: 62ch;
+
+		p {
+			margin: 0;
+		}
+	}
+
+	.quote__attr {
+		font-size: var(--fs-300);
+		font-style: normal;
+		font-weight: 600;
+
+		&::before {
+			content: "— ";
+		}
+	}
+}
+

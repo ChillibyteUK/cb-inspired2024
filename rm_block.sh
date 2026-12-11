@@ -1,213 +1,69 @@
 #!/bin/bash
 
-# Colors for output
-RED='\033[0;31m'
-YELLOW='\033[1;33m'
-GREEN='\033[0;32m'
-NC='\033[0m' # No Color
+# Removes a native block: the whole blocks/{slug} directory (block.json,
+# src/, render.php, build/) plus its src/blocks/{slug}.css if present. No
+# registration to undo — inc/blocks.php auto-loads whatever's left in blocks/.
 
-# Get all block files
-blocks_dir="./blocks/"
-block_files=($(ls -1 ${blocks_dir}cb_*.php 2>/dev/null | sort))
-
-if [ ${#block_files[@]} -eq 0 ]; then
-  echo -e "${RED}No blocks found in ${blocks_dir}${NC}"
+blocks_dir="./blocks"
+if [ ! -d "$blocks_dir" ]; then
+  echo "Blocks directory not found: $blocks_dir"
   exit 1
 fi
 
-# Display numbered list of blocks
+mapfile -t block_slugs < <(find "$blocks_dir" -mindepth 1 -maxdepth 1 -type d -exec test -f '{}/block.json' \; -print | xargs -n 1 basename 2>/dev/null | sort)
+
+if [ ${#block_slugs[@]} -eq 0 ]; then
+  echo "No blocks found in $blocks_dir"
+  exit 1
+fi
+
 echo ""
 echo "Available blocks:"
-echo "=================="
-for i in "${!block_files[@]}"; do
-  filename=$(basename "${block_files[$i]}" .php)
-  printf "%2d) %s\n" $((i+1)) "$filename"
+echo ""
+for i in "${!block_slugs[@]}"; do
+  printf "%2d) %s\n" $((i+1)) "${block_slugs[$i]}"
 done
 echo ""
 
-# Prompt for selection
 read -p "Enter block number to remove (or 'q' to quit): " selection
 
-# Exit if quit
-if [ "$selection" = "q" ] || [ "$selection" = "Q" ]; then
+if [ "$selection" == "q" ] || [ "$selection" == "Q" ]; then
   echo "Cancelled."
   exit 0
 fi
 
-# Validate selection
-if ! [[ "$selection" =~ ^[0-9]+$ ]] || [ "$selection" -lt 1 ] || [ "$selection" -gt ${#block_files[@]} ]; then
-  echo -e "${RED}Invalid selection.${NC}"
+if ! [[ "$selection" =~ ^[0-9]+$ ]] || [ "$selection" -lt 1 ] || [ "$selection" -gt ${#block_slugs[@]} ]; then
+  echo "Invalid selection."
   exit 1
 fi
 
-# Get selected block
-selected_file="${block_files[$((selection-1))]}"
-block_slug=$(basename "$selected_file" .php)
-base_slug=$(echo "$block_slug" | sed 's/^cb_//')
-block_name=$(echo "$base_slug" | sed 's/_/ /g' | awk '{for(i=1;i<=NF;i++) $i=toupper(substr($i,1,1)) tolower(substr($i,2));}1')
+selected_index=$((selection-1))
+block_kebab="${block_slugs[$selected_index]}"
 
-
-echo ""
-echo -e "${YELLOW}Selected block: ${block_slug}${NC}"
-echo ""
-
-# Check block usage via WordPress CLI
-echo "Checking block usage..."
-
-# Create a temporary PHP script to check usage
-temp_check=$(mktemp)
-cat > "$temp_check" << 'EOPHP'
-<?php
-// Load WordPress
-require_once('../../..' . '/wp-load.php');
-
-$block_slug = $argv[1];
-$block_kebab = str_replace('_', '-', $block_slug);
-
-// Query all pages and posts
-$posts = get_posts(array(
-    'post_type'      => array('page', 'post'),
-    'posts_per_page' => -1,
-    'post_status'    => array('publish', 'draft', 'pending', 'private'),
-));
-
-$found = array();
-foreach ($posts as $post) {
-    if (strpos($post->post_content, 'wp:acf/' . $block_slug) !== false || strpos($post->post_content, 'wp:acf/' . $block_kebab) !== false) {
-        $found[] = $post->post_title . ' (' . ucfirst($post->post_type) . ', ' . $post->post_status . ')';
-    }
-}
-
-if (!empty($found)) {
-    echo "WARNING: Block is in use on the following posts/pages:\n";
-    foreach ($found as $item) {
-        echo "  - $item\n";
-    }
-    exit(1);
-} else {
-    echo "Block is not currently in use.\n";
-    exit(0);
-}
-EOPHP
-
-# Run the check
-php "$temp_check" "$block_slug"
-usage_check=$?
-rm "$temp_check"
+block_dir="./blocks/${block_kebab}"
+css_file="./src/blocks/${block_kebab}.css"
 
 echo ""
+echo "This will remove the following:"
+echo "  - Block directory: $block_dir (block.json, src/, render.php, build/)"
+echo "  - CSS file (if present): $css_file"
+echo ""
+read -p "Are you sure you want to remove this block? (y/n): " confirm
 
-# Final confirmation
-if [ $usage_check -eq 1 ]; then
-  echo -e "${RED}This block is IN USE!${NC}"
-  read -p "Are you ABSOLUTELY sure you want to remove it? [yN] " confirm
-else
-  echo -e "${GREEN}This block is not in use.${NC}"
-  read -p "Are you sure you want to remove this block? [yN] " confirm
-fi
-
-# Check confirmation
 if [ "$confirm" != "y" ] && [ "$confirm" != "Y" ]; then
   echo "Cancelled."
   exit 0
 fi
 
+rm -rf "$block_dir"
+echo "Removed: $block_dir"
+
+if [ -f "$css_file" ]; then
+  rm "$css_file"
+  echo "Removed: $css_file"
+else
+  echo "No CSS file to remove (block had none): $css_file"
+fi
+
 echo ""
-echo "Removing block..."
-
-# Define file paths
-php_file="./blocks/${block_slug}.php"
-scss_file="./src/sass/theme/blocks/_${base_slug}.scss"
-blocks_scss="./src/sass/theme/blocks/_blocks.scss"
-blocks_php="./inc/cb-blocks.php"
-
-removed_count=0
-not_found=()
-
-# Remove PHP template
-if [ -f "$php_file" ]; then
-  rm "$php_file"
-  echo "  ✓ Removed: $php_file"
-  removed_count=$((removed_count+1))
-else
-  not_found+=("PHP template")
-fi
-
-# Remove SCSS file
-if [ -f "$scss_file" ]; then
-  rm "$scss_file"
-  echo "  ✓ Removed: $scss_file"
-  removed_count=$((removed_count+1))
-else
-  not_found+=("SCSS file")
-fi
-
-# Remove import from _blocks.scss
-if [ -f "$blocks_scss" ] && grep -q "@import '${base_slug}';" "$blocks_scss"; then
-  temp_file=$(mktemp)
-  grep -v "@import '${base_slug}';" "$blocks_scss" > "$temp_file"
-  mv "$temp_file" "$blocks_scss"
-  chmod 664 "$blocks_scss"
-  chgrp www-data "$blocks_scss" 2>/dev/null || true
-  echo "  ✓ Removed import from: $blocks_scss"
-  removed_count=$((removed_count+1))
-else
-  not_found+=("SCSS import")
-fi
-
-# Remove block registration from cb-blocks.php
-if [ -f "$blocks_php" ]; then
-  temp_file=$(mktemp)
-  
-  # Use sed to remove the block registration section
-  # First find the line number where this block starts
-  start_line=$(grep -n "'name'[[:space:]]*=>[[:space:]]*'${block_slug}'" "$blocks_php" | cut -d: -f1)
-  
-  if [ -n "$start_line" ]; then
-    # Find the opening line (search backwards for acf_register_block_type)
-    opening_line=$(awk -v target="$start_line" '
-      /acf_register_block_type\(/ { opener = NR }
-      NR == target && opener > 0 { print opener; exit }
-    ' "$blocks_php")
-    
-    # Find the closing line (search forwards for the closing );)
-    closing_line=$(awk -v start="$start_line" '
-      NR >= start && /\);/ { print NR; exit }
-    ' "$blocks_php")
-    
-    if [ -n "$opening_line" ] && [ -n "$closing_line" ]; then
-      # Remove the block registration and up to 2 following blank lines
-      awk -v start="$opening_line" -v end="$closing_line" '
-        NR < start || NR > end {
-          if (NR == end + 1 || NR == end + 2) {
-            if (/^[[:space:]]*$/) next
-          }
-          print
-        }
-      ' "$blocks_php" > "$temp_file"
-      
-      mv "$temp_file" "$blocks_php"
-      chmod 664 "$blocks_php"
-      chgrp www-data "$blocks_php" 2>/dev/null || true
-      echo "  ✓ Removed registration from: $blocks_php"
-      removed_count=$((removed_count+1))
-    else
-      rm "$temp_file"
-      not_found+=("Block registration (parse error)")
-    fi
-  else
-    rm "$temp_file"
-    not_found+=("Block registration")
-  fi
-fi
-
-# Summary
-if [ $removed_count -gt 0 ]; then
-  echo ""
-  echo -e "${GREEN}Block removed successfully.${NC}"
-fi
-
-if [ ${#not_found[@]} -gt 0 ]; then
-  echo ""
-  echo -e "${YELLOW}Some items were not found: ${not_found[*]}${NC}"
-fi
+echo "Block removal complete!"

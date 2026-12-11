@@ -1,21 +1,19 @@
 <?php
 /**
- * Template Name: Blog Index
+ * Blog index (posts page).
  *
  * @package cb-inspired2024
  */
 
-// Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
 get_header();
 $img = get_the_post_thumbnail_url( get_option( 'page_for_posts' ), 'full' );
 ?>
-<main id="main">
 	<section class="hero hero--short">
-		<div id="carousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+		<div class="carousel carousel-fade">
 			<div class="carousel-inner">
-				<img src="<?= esc_url( $img ); ?>" class="d-block w-100">
+				<img src="<?= esc_url( $img ); ?>" class="d-block w-100" alt="">
 			</div>
 		</div>
 		<div class="hero__inner">
@@ -28,11 +26,11 @@ $img = get_the_post_thumbnail_url( get_option( 'page_for_posts' ), 'full' );
 			</div>
 		</div>
 	</section>
-    <section class="news">
-        <div class="container-xl py-5">
-            <div class="news__grid">
-                <?php
-				$w = new WP_Query(
+	<section class="news">
+		<div class="container-xl py-5">
+			<div class="news__grid">
+				<?php
+				$news = new WP_Query(
 					array(
 						'post_type'      => 'post',
 						'post_status'    => 'publish',
@@ -41,27 +39,27 @@ $img = get_the_post_thumbnail_url( get_option( 'page_for_posts' ), 'full' );
 						'order'          => 'DESC',
 					)
 				);
-				while ( $w->have_posts() ) {
-					$w->the_post();
+				while ( $news->have_posts() ) {
+					$news->the_post();
 					?>
-                <a class="news__card" href="<?= esc_url( get_the_permalink() ); ?>">
-                    <img src="<?= esc_url( get_the_post_thumbnail_url( $w->ID, 'large' ) ); ?>">
-                    <div class="news__inner">
-                        <h3><?= esc_html( get_the_title() ); ?></h3>
-                        <div class="latest_news__date">
-                            <?= esc_html( get_the_date( 'j / m / Y' ) ); ?>
-                        </div>
-                        <div class="latest_news__excerpt">
-                            <?= wp_kses_post( cb_get_post_excerpt( get_the_ID(), 30 ) ); ?>
-                        </div>
-                    </div>
-                </a>
-                	<?php
+				<a class="latest_news__card" href="<?= esc_url( get_permalink() ); ?>">
+					<?php if ( has_post_thumbnail() ) { ?>
+					<div class="latest_news__image">
+						<img src="<?= esc_url( get_the_post_thumbnail_url( get_the_ID(), 'large' ) ); ?>" alt="">
+					</div>
+					<?php } ?>
+					<div class="latest_news__inner">
+						<h3><?= esc_html( get_the_title() ); ?></h3>
+						<div class="latest_news__date"><?= esc_html( get_the_date( 'j M Y' ) ); ?></div>
+						<div class="latest_news__excerpt"><?= wp_kses_post( cb_inspired2024_news_excerpt( get_the_ID() ) ); ?></div>
+					</div>
+				</a>
+					<?php
 				}
+				wp_reset_postdata();
 				?>
-            </div>
-        </div>
-    </section>
+			</div>
+		</div>
+	</section>
 <?php
 get_footer();
-?>

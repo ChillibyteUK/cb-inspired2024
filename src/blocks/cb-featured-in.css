@@ -1,0 +1,22 @@
+.cb-featured-in {
+  padding: 4rem 0;
+}
+.cb-featured-in__title {
+  margin-bottom: 3rem;
+  text-align: center;
+  text-wrap: balance;
+}
+.cb-featured-in__logos {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem 4rem;
+  justify-content: center;
+}
+.cb-featured-in__logo {
+  display: block;
+  height: clamp(2.5rem, 5vw, 4rem);
+  max-width: 12rem;
+  object-fit: contain;
+  width: auto;
+}

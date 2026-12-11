@@ -1,0 +1,184 @@
+/*
+ * Nav breakpoint: 992px, matching the "lg" breakpoint in
+ * src/build/tokens.config.js. CSS custom properties can't be read inside an
+ * @media condition, so this number is hand-kept in sync with that file —
+ * if you change the "lg" breakpoint there, update it here too.
+ */
+
+.navbar {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-block: var(--space-2);
+}
+
+.navbar-brand {
+	font-weight: var(--fw-700);
+	text-decoration: none;
+	color: var(--col-body);
+}
+
+.navbar-toggler {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1);
+	padding: var(--space-1) var(--space-2);
+	border: 1px solid var(--col-grey-300);
+	border-radius: var(--radius-sm);
+	background: none;
+	cursor: pointer;
+}
+
+.navbar-collapse {
+	display: none;
+}
+
+/* Overlays the page rather than pushing content down — positioned against
+   .navbar (position: relative above), not in normal document flow. */
+.navbar-collapse.is-open {
+	display: block;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	background-color: var(--col-body-bg);
+	border-top: 1px solid var(--col-grey-300);
+	box-shadow: var(--shadow-lg);
+	padding: var(--space-3);
+	max-height: calc(100vh - 100%);
+	overflow-y: auto;
+	z-index: 20;
+}
+
+.navbar-nav {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.nav-link {
+	display: block;
+	text-decoration: none;
+	color: var(--col-body);
+	padding: var(--space-1) 0;
+
+	&.active,
+	&[aria-current="page"] {
+		font-weight: var(--fw-600);
+	}
+}
+
+/* Submenus — nested, always visible on mobile; shown via click as a
+   floating panel from "lg" up. */
+.dropdown-menu {
+	list-style: none;
+	margin: var(--space-1) 0 var(--space-1) var(--space-3);
+	padding: 0;
+	display: none;
+}
+
+.dropdown-menu.is-open {
+	display: block;
+}
+
+.dropdown-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-1);
+	width: 100%;
+	border: 0;
+	background: none;
+	font-family: inherit;
+	font-size: inherit;
+	line-height: inherit;
+	text-align: inherit;
+	cursor: pointer;
+}
+
+@media (min-width: 992px) {
+	.navbar-toggler {
+		display: none;
+	}
+
+	.navbar-collapse,
+	.navbar-collapse.is-open {
+		display: block;
+		position: static;
+		width: auto;
+		max-height: none;
+		overflow-y: visible;
+		background: none;
+		border-top: 0;
+		box-shadow: none;
+		padding: 0;
+	}
+
+	.navbar-nav {
+		flex-direction: row;
+		margin: 0;
+		column-gap: clamp(1.25rem, 2.2vw, 2.5rem);
+	}
+
+	.dropdown {
+		position: relative;
+	}
+
+	.dropdown-menu {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		min-width: 10rem;
+		margin: 0;
+		padding: var(--space-2);
+		background-color: var(--col-body-bg);
+		border: 1px solid var(--col-grey-300);
+		border-radius: var(--radius-sm);
+		box-shadow: var(--shadow-lg);
+		z-index: 10;
+	}
+}
+
+/* ---- Inspired Earth header: sticky bar, logo left, links + CTA right ---- */
+#masthead { border-bottom: 1px solid var(--col-grey-600); }
+.navbar-brand img { display: block; width: auto; height: calc(var(--nav-height) - 1.25rem); max-width: 141px; aspect-ratio: 141 / 62; }
+.navbar-toggler { color: var(--col-green-600); text-transform: uppercase; }
+.nav-link { color: var(--col-green-600); font-weight: var(--fw-600); text-transform: none; font-size: var(--fs-400); letter-spacing: 0; &:hover { color: var(--col-primary-400); } }
+.nav-item.menu-cta > .nav-link,
+.nav-item.btn-cta > .nav-link {
+  /* Outline: quiet next to the links, fills on hover/focus. */
+  background-color: transparent; color: var(--col-green-600); border: 1px solid color-mix(in srgb, var(--col-green-600) 40%, transparent); border-radius: 0.5rem; padding: calc(0.5rem - 1px) calc(1.25rem - 1px);
+  transition: background-color 0.2s, color 0.2s;
+  &:hover, &:focus-visible { background-color: var(--col-green-600); border-color: var(--col-green-600); color: #fff; }
+}
+
+/* Current page: bolder weight. The hidden bold ::after (fed by data-text) holds the link's width
+   at its bold width, so spacing is measured from the bold text and nothing shifts when the current
+   page changes. */
+.nav-link.active,
+.nav-link[aria-current="page"] {
+  font-weight: var(--fw-900);
+}
+.nav-link[data-text]::after {
+  content: attr(data-text);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  font-weight: var(--fw-900);
+  user-select: none;
+}
+@media (min-width: 992px) { /* keep in sync with the lg breakpoint in tokens.config.js */
+  .nav-link[data-text] { text-align: center; }
+}
+
+/* Centre every nav item on the bar's midline: the CTA is taller than the plain links, so without this
+   the links sat at the top of the (stretched) list items and read as too high. */
+@media (min-width: 992px) { /* keep in sync with the lg breakpoint in tokens.config.js */
+  .navbar-nav > li { display: flex; align-items: center; }
+}
